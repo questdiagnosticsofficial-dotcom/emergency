@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aegis | Smart Emergency App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#020617">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Dashboard Screen -->
+        <main id="screen-home" class="screen active-screen">
+            <header class="top-nav">
+                <div class="brand">Aegis 🛡️</div>
+                <div class="status-badge" id="service-status">
+                    <span class="dot pulse"></span> Protecting
+                </div>
+            </header>
+            
+            <section class="sos-container">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring delay-1"></div>
+                <div class="pulse-ring delay-2"></div>
+                <button id="sos-button" class="sos-btn">SOS</button>
+                <div class="instruction">Tap 5x or Shake</div>
+            </section>
+            
+            <section class="telemetry-panel glass">
+                <div class="panel-header">
+                    <h3>Live Telemetry DAQ</h3>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="sensor-toggle" />
+                        <label for="sensor-toggle"></label>
+                    </div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="m-label">Acceleration</span>
+                        <span class="m-value" id="accel-val">0.0<small>g</small></span>
+                    </div>
+                    <div class="metric">
+                        <span class="m-label">Rotation</span>
+                        <span class="m-value" id="gyro-val">0<small>°/s</small></span>
+                    </div>
+                    <div class="metric">
+                        <span class="m-label">Velocity</span>
+                        <span class="m-value" id="speed-val">0<small>km/h</small></span>
+                    </div>
+                </div>
+                <div class="system-logs" id="sys-log">
+                    System initialized. Waiting for sensors...
+                </div>
+            </section>
+
+            <section class="actions-grid">
+                <button class="action-card" id="btn-fake-call">
+                    <div class="icon-wrap call">📞</div>
+                    <span>Fake Call</span>
+                </button>
+                <button class="action-card" id="btn-contacts">
+                    <div class="icon-wrap contacts">👥</div>
+                    <span>Contacts</span>
+                </button>
+                <button class="action-card" id="btn-location">
+                    <div class="icon-wrap loc">📍</div>
+                    <span>Share Location</span>
+                </button>
+                <button class="action-card" id="btn-audio">
+                    <div class="icon-wrap mic">🎙️</div>
+                    <span>Record Audio</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- Fake Call Screen -->
+        <div id="screen-fake-call" class="screen hidden-screen call-screen">
+            <div class="call-top">
+                <div class="caller-name">Dad</div>
+                <div class="call-type">Mobile</div>
+            </div>
+            
+            <div class="call-bottom">
+                <div class="call-actions">
+                    <button class="call-btn decline" id="btn-decline-call">
+                        <span>❌</span>
+                    </button>
+                    <button class="call-btn accept" id="btn-accept-call">
+                        <span>📞</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Fake Call -->
+        <div id="screen-active-call" class="screen hidden-screen call-screen active-call">
+            <div class="call-top">
+                <div class="caller-name">Dad</div>
+                <div class="call-time" id="call-timer">00:00</div>
+            </div>
+            <div class="call-grid">
+                <div class="c-icon"><span>🔇</span>Mute</div>
+                <div class="c-icon"><span>🔢</span>Keypad</div>
+                <div class="c-icon"><span>🔊</span>Speaker</div>
+                <div class="c-icon"><span>➕</span>Add call</div>
+                <div class="c-icon"><span>📱</span>FaceTime</div>
+                <div class="c-icon"><span>👤</span>Contacts</div>
+            </div>
+            <div class="call-bottom">
+                <button class="call-btn decline" id="btn-end-call">
+                    <span>❌</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SOS Countdown Overlay -->
+        <div id="sos-overlay" class="sos-overlay glass hidden-overlay">
+            <div class="sos-content">
+                <div class="alert-icon">⚠️</div>
+                <h2>EMERGENCY DETECTED</h2>
+                <p>Alerting contacts with location & audio in:</p>
+                <div class="countdown" id="sos-countdown">10</div>
+                <div class="progress-bar"><div class="progress-fill" id="sos-progress"></div></div>
+                <button class="cancel-sos" id="btn-cancel-sos">CANCEL SOS ALERT</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
